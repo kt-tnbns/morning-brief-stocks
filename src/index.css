@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Market Brief Design System - Mobile-First Dark Theme */
+
+@layer base {
+  :root {
+    /* Base colors - light mode (fallback) */
+    --background: 248 250 252;
+    --foreground: 15 23 42;
+
+    /* Card system */
+    --card: 255 255 255;
+    --card-foreground: 15 23 42;
+
+    /* Interactive elements */
+    --popover: 255 255 255;
+    --popover-foreground: 15 23 42;
+
+    /* Brand primary - navy blue */
+    --primary: 219 39% 11%;
+    --primary-foreground: 226 58% 96%;
+
+    /* Secondary - subtle purple */
+    --secondary: 231 21% 15%;
+    --secondary-foreground: 226 58% 96%;
+
+    /* Muted content */
+    --muted: 226 20% 14%;
+    --muted-foreground: 215 25% 65%;
+
+    /* Accent - deep blue */
+    --accent: 224 76% 48%;
+    --accent-foreground: 226 58% 96%;
+
+    /* Financial sentiment colors */
+    --positive: 142 76% 36%;
+    --positive-foreground: 226 58% 96%;
+    --negative: 346 77% 50%;
+    --negative-foreground: 226 58% 96%;
+    --neutral: 215 25% 65%;
+
+    /* System states */
+    --destructive: 346 77% 50%;
+    --destructive-foreground: 226 58% 96%;
+
+    /* Borders and inputs */
+    --border: 224 39% 21%;
+    --input: 224 39% 18%;
+    --ring: 224 76% 48%;
+
+    /* Design tokens */
+    --radius: 1rem;
+
+    /* Professional gradients - dark navy/purple theme */
+    --gradient-primary: linear-gradient(135deg, hsl(219 39% 11%), hsl(224 76% 48%));
+    --gradient-secondary: linear-gradient(135deg, hsl(231 21% 15%), hsl(224 39% 21%));
+    --gradient-positive: linear-gradient(135deg, hsl(var(--positive)), hsl(142 76% 42%));
+    --gradient-negative: linear-gradient(135deg, hsl(var(--negative)), hsl(346 77% 56%));
+    --gradient-surface: linear-gradient(180deg, hsl(224 39% 21% / 0.6), hsl(231 21% 15% / 0.8));
+
+    /* Shadows - enhanced for dark theme */
+    --shadow-sm: 0 1px 2px 0 hsl(219 39% 11% / 0.3);
+    --shadow-card: 0 8px 25px -5px hsl(219 39% 11% / 0.4), 0 4px 6px -4px hsl(219 39% 11% / 0.3);
+    --shadow-elevated: 0 20px 25px -5px hsl(219 39% 11% / 0.5), 0 8px 10px -6px hsl(219 39% 11% / 0.4);
+    --shadow-glow: 0 0 40px hsl(224 76% 48% / 0.3);
+
+    /* Typography scale */
+    --font-heading: 'Inter', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Consolas, monospace;
+
+    /* Timing functions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    /* Base colors - deep navy/purple dark mode */
+    --background: 219 39% 11%;
+    --foreground: 226 58% 96%;
+
+    /* Card system */
+    --card: 224 39% 21%;
+    --card-foreground: 226 58% 96%;
+
+    /* Interactive elements */
+    --popover: 224 39% 18%;
+    --popover-foreground: 226 58% 96%;
+
+    /* Brand primary - bright blue accent */
+    --primary: 224 76% 48%;
+    --primary-foreground: 219 39% 11%;
+
+    /* Secondary - deeper navy */
+    --secondary: 231 21% 15%;
+    --secondary-foreground: 226 58% 96%;
+
+    /* Muted content */
+    --muted: 224 39% 18%;
+    --muted-foreground: 215 25% 65%;
+
+    /* Accent - purple accent */
+    --accent: 261 83% 58%;
+    --accent-foreground: 219 39% 11%;
+
+    /* Financial sentiment - adjusted for dark */
+    --positive: 142 71% 45%;
+    --positive-foreground: 219 39% 11%;
+    --negative: 346 87% 65%;
+    --negative-foreground: 219 39% 11%;
+    --neutral: 215 25% 65%;
+
+    /* System states */
+    --destructive: 346 87% 65%;
+    --destructive-foreground: 219 39% 11%;
+
+    /* Borders and inputs */
+    --border: 224 39% 21%;
+    --input: 224 39% 18%;
+    --ring: 224 76% 48%;
+
+    /* Enhanced shadows for dark mode */
+    --shadow-sm: 0 1px 3px 0 hsl(219 39% 11% / 0.5);
+    --shadow-card: 0 10px 30px -5px hsl(219 39% 11% / 0.6), 0 4px 6px -4px hsl(219 39% 11% / 0.4);
+    --shadow-elevated: 0 25px 50px -12px hsl(219 39% 11% / 0.7), 0 10px 15px -8px hsl(219 39% 11% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-family: var(--font-body);
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    @apply font-semibold leading-tight tracking-tight;
+  }
+
+  /* Mobile-first optimizations */
+  @media (max-width: 768px) {
+    .container {
+      @apply px-3;
+    }
+  }
+  
+  /* Scrollbar hiding */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Line clamp utilities */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  /* Custom gradient backgrounds */
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .bg-gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+}
